@@ -54,6 +54,11 @@ psql -U postgres
 
 ### 2. Run Odoo
 
+- `--addons-path "<directories>"` --> A comma-separated list of directories in which modules are stored. These directories are scanned for modules.
+- `-d <database>` --> The database that is going to be use
+- `-i <module>` Install some modules before running the server (comma-separated list). This is equivalent to going to Apps in the user interface, and installing the module from there.
+- `-u <module>` Update some modules before running the server (comma-separated list). This is equivalent to going to Apps in the user interface, selecting a module, and upgrading it from there.
+
 Linux
 
 ```bash
@@ -63,7 +68,7 @@ Linux
 Win
 
 ```bash
-python odoo-17.0\odoo-bin --addons-path="odoo-17.0\addons,odoo-17.0\odoo\addons" -d rd-demo --db_user=odoo --db_password=odoo -i base
+python odoo-17.0\odoo-bin --addons-path="odoo-17.0\addons,odoo-17.0\odoo\addons,custom_addons" -d rd-demo --db_user=odoo --db_password=odoo -i base -u om_hospital
 ```
 
 ## Log in to Odoo
