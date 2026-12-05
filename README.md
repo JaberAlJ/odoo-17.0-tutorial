@@ -62,13 +62,13 @@ psql -U postgres
 Linux
 
 ```bash
-./odoo-17.0/odoo-bin --addons-path="odoo-17.0/addons,odoo-17.0/odoo/addons" -d rd-demo
+./odoo-17.0/odoo-bin --addons-path="odoo-17.0/addons,odoo-17.0/odoo/addons,custom_addons" -d rd-demo -u om_hospital --dev xml
 ```
 
 Win
 
 ```bash
-python odoo-17.0\odoo-bin --addons-path="odoo-17.0\addons,odoo-17.0\odoo\addons,custom_addons" -d rd-demo --db_user=odoo --db_password=odoo -i base -u om_hospital
+python odoo-17.0\odoo-bin --addons-path="odoo-17.0\addons,odoo-17.0\odoo\addons,custom_addons" -d rd-demo --db_user=odoo --db_password=odoo -i base -u om_hospital --dev xml
 ```
 
 ## Log in to Odoo
