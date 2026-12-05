@@ -16,7 +16,7 @@
         <field name="name">hospital.patient.readonly.form</field>
         <field name="model">hospital.patient</field>
         <field name="arch" type="xml">
-            <form string="Patients" create="0" delete="0" edit="0">
+            <form string="Patient" create="0" delete="0" edit="0">
                 <sheet>
                     <group>
                         <group>

@@ -15,7 +15,7 @@
         <field name="name">hospital.patient.form</field>
         <field name="model">hospital.patient</field>
         <field name="arch" type="xml">
-            <form string="Patients">
+            <form string="Patient">
                 <sheet>
                     <group>
                         <group>
