@@ -5,6 +5,7 @@
         <field name="model">hospital.appointment</field>
         <field name="arch" type="xml">
             <tree string="Appointments">
+                <field name="appointment_reference" readonly="True"/>
                 <field name="patient_id"/>
                 <field name="appointment_date" optional="show"/>
                 <field name="note" optional="hide"/>
@@ -19,6 +20,7 @@
                 <sheet>
                     <group>
                         <group>
+                            <field name="appointment_reference" readonly="True"/>
                             <field name="patient_id"/>
                             <field name="appointment_date"/>
                         </group>
