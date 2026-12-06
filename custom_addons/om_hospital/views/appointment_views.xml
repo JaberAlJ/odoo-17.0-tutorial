@@ -6,6 +6,7 @@
         <field name="arch" type="xml">
             <tree string="Appointments">
                 <field name="appointment_reference" readonly="True"/>
+                <field name="state"/>
                 <field name="patient_id"/>
                 <field name="appointment_date" optional="show"/>
                 <field name="note" optional="hide"/>
@@ -17,6 +18,14 @@
         <field name="model">hospital.appointment</field>
         <field name="arch" type="xml">
             <form string="Appointment">
+                <header>
+                    <button name="action_reject" type="object" string="Reject" invisible="state != 'draft'"/>
+                    <button name="action_confirm" type="object" string="Confirm" invisible="state != 'draft'" class="oe_highlight"/>
+                    <button name="action_ongoing" type="object" string="Ongoing" invisible="state != 'confirmed'" class="oe_highlight"/>
+                    <button name="action_done" type="object" string="Done" invisible="state != 'ongoing'" class="oe_highlight"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ['draft', 'confirmed', 'ongoing']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,ongoing,done"/>
+                </header>
                 <sheet>
                     <group>
                         <group>
@@ -24,10 +33,15 @@
                             <field name="patient_id"/>
                             <field name="appointment_date"/>
                         </group>
-                        <group>
-                            <field name="note"/>
-                        </group>
                     </group>
+                    <notebook>
+                        <page string="Note">
+                            <label for="note" string="Appointment Note"/>
+                            <div>
+                                <field name="note" class="oe_inline"/>
+                            </div>
+                        </page>
+                    </notebook>
                 </sheet>
                 <div class="oe_chatter">
                     <field name="message_follower_ids" groups="base.group_user"/>
