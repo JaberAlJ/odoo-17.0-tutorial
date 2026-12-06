@@ -1,5 +1,5 @@
 from jinja2 import defaults
-from odoo import models, fields
+from odoo import models, fields, api
 
 
 class HospitalAppointment(models.Model):
@@ -27,3 +27,11 @@ class HospitalAppointment(models.Model):
         string='Note',
         tracking=True,
     )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        # print("odoo mates", vals_list)
+        for vals in vals_list:
+            if not vals.get('appointment_reference') or vals['appointment_reference'] == 'New':
+                vals['appointment_reference'] = self.env['ir.sequence'].next_by_code('hospital.appointment')
+        return super().create(vals_list)
