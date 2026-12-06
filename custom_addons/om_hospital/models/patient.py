@@ -21,3 +21,11 @@ class HospitalPatient(models.Model):
         string='Patient Gender',
         tracking=True,
     )
+    tag_ids = fields.Many2many(
+        'patient.tag',
+        'patient_tag_rel',
+        'patient_id',
+        'patient_tag_id',
+        string='Tags',
+        tracking=True,
+    )

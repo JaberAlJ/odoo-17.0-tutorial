@@ -9,6 +9,7 @@
                 <field name="name"/>
                 <field name="date_of_birth" optional="show"/>
                 <field name="gender" optional="hide"/>
+                <field name="tag_ids" widget="many2many_tags" optional="show"/>
             </tree>
         </field>
     </record>
@@ -22,9 +23,10 @@
                         <group>
                             <field name="name"/>
                             <field name="date_of_birth"/>
+                            <field name="gender"/>
                         </group>
                         <group>
-                            <field name="gender"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
                         </group>
                     </group>
                 </sheet>
