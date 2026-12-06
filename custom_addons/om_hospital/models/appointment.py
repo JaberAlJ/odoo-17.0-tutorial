@@ -17,6 +17,7 @@ class HospitalAppointment(models.Model):
         string='Patient',
         required=True,
         tracking=True,
+        ondelete='cascade',
     )
     appointment_date = fields.Date(
         string='Appointment Date',
@@ -38,7 +39,7 @@ class HospitalAppointment(models.Model):
         # print("odoo mates", vals_list)
         for vals in vals_list:
             if not vals.get('appointment_reference') or vals['appointment_reference'] == 'New':
-                vals['appointment_reference'] = self.env['ir.sequence'].next_by_code('hospital.appointment')
+                vals['appointment_reference'] = self.env['ir.sequence'].next_by_code('hospital.appointment') or 'New'
         return super().create(vals_list)
 
     def action_confirm(self):

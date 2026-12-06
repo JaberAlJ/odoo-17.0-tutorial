@@ -9,6 +9,7 @@
                 <field name="date_of_birth" optional="show"/>
                 <field name="gender" optional="hide"/>
                 <field name="tag_ids" widget="many2many_tags" optional="show"/>
+                <field name="appointment_ids" optional="show"/>
             </tree>
         </field>
     </record>
@@ -26,6 +27,13 @@
                         </group>
                         <group>
                             <field name="tag_ids" widget="many2many_tags"/>
+                            <field name="appointment_ids">
+                                <tree string="Appointments">
+                                    <field name="appointment_reference"/>
+                                    <field name="state"/>
+                                    <field name="appointment_date"/>
+                                </tree>
+                            </field>
                         </group>
                     </group>
                 </sheet>

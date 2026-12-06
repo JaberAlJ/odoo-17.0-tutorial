@@ -29,3 +29,8 @@ class HospitalPatient(models.Model):
         string='Tags',
         tracking=True,
     )
+    appointment_ids = fields.One2many(
+        comodel_name='hospital.appointment',
+        inverse_name='patient_id',
+        string='Appointments',
+    )
