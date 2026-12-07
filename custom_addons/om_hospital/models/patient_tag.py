@@ -14,6 +14,3 @@ class PatientTag(models.Model):
         string='Sequence',
         default=1,
     )
-
-    def unlink(self):
-        return super().unlink()

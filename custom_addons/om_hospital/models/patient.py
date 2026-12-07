@@ -1,5 +1,6 @@
 from dateutil.relativedelta import relativedelta
-from odoo import models, fields, api
+from odoo import models, fields, api, _
+from odoo.exceptions import ValidationError
 
 
 class HospitalPatient(models.Model):
@@ -49,3 +50,14 @@ class HospitalPatient(models.Model):
                 record.age = relativedelta(today, record.date_of_birth).years
             else:
                 record.age = 0
+
+    def unlink(self):
+        for record in self:
+            domain = [('patient_id', '=', record.id)]
+            appointments = self.env['hospital.appointment'].search(domain)
+            if appointments:
+                appointment_references = ', '.join(appointments.mapped('appointment_reference'))
+                raise ValidationError(_(
+                    f"You cannot delete patient '{record.name}' because active appointments exist:\n{appointment_references}"
+                ))
+        return super().unlink()

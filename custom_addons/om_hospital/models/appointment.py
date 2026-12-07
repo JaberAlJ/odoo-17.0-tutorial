@@ -16,7 +16,7 @@ class HospitalAppointment(models.Model):
         string='Patient',
         required=True,
         tracking=True,
-        ondelete='cascade',
+        ondelete='restrict',
     )
     patient_age = fields.Integer(
         string='Patient Age',
