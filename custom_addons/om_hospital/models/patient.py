@@ -5,6 +5,7 @@ class HospitalPatient(models.Model):
     _name = 'hospital.patient'
     _description = 'Hospital Patient'
     _inherit = ['mail.thread']
+    _rec_names_search = ['id']
 
     name = fields.Char(
         string='Patient Name',
