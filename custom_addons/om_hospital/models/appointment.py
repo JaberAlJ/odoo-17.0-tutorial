@@ -42,6 +42,10 @@ class HospitalAppointment(models.Model):
                 vals['appointment_reference'] = self.env['ir.sequence'].next_by_code('hospital.appointment') or 'New'
         return super().create(vals_list)
 
+    def _compute_display_name(self):
+        for record in self:
+            record.display_name = f'[{record.appointment_reference}] - {record.patient_id.name}'
+
     def action_confirm(self):
         for record in self:
             record.state = 'confirmed'
