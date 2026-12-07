@@ -1,4 +1,3 @@
-from jinja2 import defaults
 from odoo import models, fields, api
 
 

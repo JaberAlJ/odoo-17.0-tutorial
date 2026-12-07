@@ -1,4 +1,5 @@
-from odoo import models, fields
+from dateutil.relativedelta import relativedelta
+from odoo import models, fields, api
 
 
 class HospitalPatient(models.Model):
@@ -16,6 +17,10 @@ class HospitalPatient(models.Model):
         string='Date of Birth (DoB)',
         required=True,
         tracking=True,
+    )
+    age = fields.Integer(
+        string='Age',
+        compute='_compute_patient_age',
     )
     gender = fields.Selection(
         selection=[('male', 'Male'), ('female', 'Female')],
@@ -35,3 +40,12 @@ class HospitalPatient(models.Model):
         inverse_name='patient_id',
         string='Appointments',
     )
+
+    @api.depends('date_of_birth')
+    def _compute_patient_age(self):
+        today = fields.Date.today(self)
+        for record in self:
+            if record.date_of_birth and record.date_of_birth < today:
+                record.age = relativedelta(today, record.date_of_birth).years
+            else:
+                record.age = 0
