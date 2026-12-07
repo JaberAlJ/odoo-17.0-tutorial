@@ -51,7 +51,8 @@ class HospitalPatient(models.Model):
             else:
                 record.age = 0
 
-    def unlink(self):
+    @api.ondelete(at_uninstall=False)
+    def _check_patient_appointments(self):
         for record in self:
             domain = [('patient_id', '=', record.id)]
             appointments = self.env['hospital.appointment'].search(domain)
@@ -60,4 +61,3 @@ class HospitalPatient(models.Model):
                 raise ValidationError(_(
                     f"You cannot delete patient '{record.name}' because active appointments exist:\n{appointment_references}"
                 ))
-        return super().unlink()
