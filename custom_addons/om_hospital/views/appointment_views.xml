@@ -7,7 +7,9 @@
             <tree string="Appointments">
                 <field name="appointment_reference" readonly="True"/>
                 <field name="state"/>
+                <field name="patient_age" optional="show"/>
                 <field name="patient_id"/>
+                <field name="patient_dob" optional="hide"/>
                 <field name="appointment_date" optional="show"/>
                 <field name="note" optional="hide"/>
             </tree>
@@ -31,6 +33,8 @@
                         <group>
                             <field name="appointment_reference" readonly="True"/>
                             <field name="patient_id"/>
+                            <field name="patient_dob"/>
+                            <field name="patient_age"/>
                             <field name="appointment_date"/>
                         </group>
                     </group>

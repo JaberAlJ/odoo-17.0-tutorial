@@ -18,6 +18,15 @@ class HospitalAppointment(models.Model):
         tracking=True,
         ondelete='cascade',
     )
+    patient_age = fields.Integer(
+        string='Patient Age',
+        related='patient_id.age',
+    )
+    patient_dob = fields.Date(
+        string='Patient DOB',
+        related='patient_id.date_of_birth',
+        store=True,
+    )
     appointment_date = fields.Date(
         string='Appointment Date',
         required=True,
