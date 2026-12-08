@@ -1,4 +1,13 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_hospital_patient,access.hospital.patient,model_hospital_patient,base.group_user,1,1,1,1
-access_hospital_appointment,access.hospital.appointment,model_hospital_appointment,base.group_user,1,1,1,1
-access_patient_tag,access.patient.tag,model_patient_tag,base.group_user,1,1,1,1
+access_hospital_patient_receptionist,access.hospital.patient.receptionist,model_hospital_patient,om_hospital.group_hospital_receptionist,1,1,1,0
+access_hospital_patient_doctors,access.hospital.patient.doctors,model_hospital_patient,om_hospital.group_hospital_doctors,1,1,1,1
+access_hospital_patient_admin,access.hospital.patient.admin,model_hospital_patient,om_hospital.group_hospital_admin,1,1,1,1
+
+access_hospital_appointment_receptionist,access.hospital.appointment.receptionist,model_hospital_appointment,om_hospital.group_hospital_receptionist,1,1,1,1
+access_hospital_appointment_doctors,access.hospital.appointment.doctors,model_hospital_appointment,om_hospital.group_hospital_doctors,1,1,0,0
+access_hospital_appointment_admin,access.hospital.appointment.admin,model_hospital_appointment,om_hospital.group_hospital_admin,1,1,1,1
+
+access_patient_tag_receptionist,access.patient.tag.receptionist,model_patient_tag,om_hospital.group_hospital_receptionist,1,1,1,0
+access_patient_tag_doctors,access.patient.tag.doctors,model_patient_tag,om_hospital.group_hospital_doctors,1,1,1,0
+access_patient_tag_senior_doctor,access.patient.tag.senior.doctor,model_patient_tag,om_hospital.group_hospital_senior_doctor,1,1,1,1
+access_patient_tag_admin,access.patient.tag.admin,model_patient_tag,om_hospital.group_hospital_admin,1,1,1,1
