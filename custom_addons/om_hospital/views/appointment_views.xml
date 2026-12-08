@@ -37,6 +37,9 @@
                             <field name="patient_age"/>
                             <field name="appointment_date"/>
                         </group>
+                        <group>
+                            <field name="create_uid"/>
+                        </group>
                     </group>
                     <notebook>
                         <page string="Note">
