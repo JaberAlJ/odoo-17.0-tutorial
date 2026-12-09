@@ -38,7 +38,7 @@
                             <field name="appointment_date"/>
                         </group>
                         <group>
-                            <field name="create_uid"/>
+                            <field name="create_uid" groups="om_hospital.group_hospital_senior_doctor,om_hospital.group_hospital_admin"/>
                         </group>
                     </group>
                     <notebook>

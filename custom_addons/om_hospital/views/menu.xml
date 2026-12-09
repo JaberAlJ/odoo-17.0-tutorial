@@ -34,7 +34,7 @@
             name="Configuration"
             parent="menu_hospital_root"
             sequence="100"
-            groups="om_hospital.group_hospital_doctors"
+            groups="om_hospital.group_hospital_doctors,om_hospital.group_hospital_senior_doctor,om_hospital.group_hospital_admin"
     />
     <menuitem
             id="menu_patient_tag"
