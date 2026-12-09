@@ -5,6 +5,7 @@
     "license": "LGPL-3",
     "depends": [
         "mail",
+        "account",
     ],
     "data": [
         "security/security.xml",
