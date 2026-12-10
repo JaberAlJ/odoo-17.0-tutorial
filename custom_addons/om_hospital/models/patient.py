@@ -28,6 +28,18 @@ class HospitalPatient(models.Model):
         string='Patient Gender',
         tracking=True,
     )
+    pregnancy_notes = fields.Char(
+        string='Pregnancy / OB Notes',
+        tracking=True,
+    )
+    has_emergency_contact = fields.Boolean(
+        string='Has Emergency Contact',
+        tracking=True,
+    )
+    emergency_contact = fields.Char(
+        string='Emergency Contact',
+        tracking=True,
+    )
     tag_ids = fields.Many2many(
         'patient.tag',
         'patient_tag_rel',
