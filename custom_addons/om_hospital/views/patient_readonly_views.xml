@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
+
     <record id="view_hospital_patient_readonly_tree" model="ir.ui.view">
         <field name="name">hospital.patient.readonly.tree</field>
         <field name="model">hospital.patient</field>
@@ -17,6 +18,31 @@
             </tree>
         </field>
     </record>
+
+    <record id="view_hospital_patient_readonly_search" model="ir.ui.view">
+        <field name="name">hospital.patient.readonly.search</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <search string="Patients">
+                <field name="name"/>
+                <field name="gender"/>
+                <field name="emergency_contact"/>
+                <field name="tag_ids"/>
+
+                <filter name="male_patients" string="Male" domain="[('gender', '=', 'male')]"/>
+                <filter name="female_patients" string="Female" domain="[('gender', '=', 'female')]"/>
+
+                <group expand="True" string="Group By">
+                    <filter name="group_by_gender" string="Gender" context="{'group_by': 'gender'}"/>
+                </group>
+
+                <searchpanel>
+                    <field name="gender" string="Gender" enable_counters="True"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
     <record id="view_hospital_patient_readonly_form" model="ir.ui.view">
         <field name="name">hospital.patient.readonly.form</field>
         <field name="model">hospital.patient</field>
@@ -32,6 +58,7 @@
                             <field name="pregnancy_notes" invisible="gender != 'female'"/>
                         </group>
                         <group>
+                            <field name="has_emergency_contact" invisible="True"/>
                             <field name="emergency_contact" invisible="not has_emergency_contact"/>
                             <field name="tag_ids" widget="many2many_tags"/>
                         </group>
@@ -77,6 +104,7 @@
             </form>
         </field>
     </record>
+
     <record id="action_hospital_readonly_patient" model="ir.actions.act_window">
         <field name="name">View Patient</field>
         <field name="res_model">hospital.patient</field>
@@ -85,10 +113,12 @@
                           (0,0,{'view_mode':'tree', 'view_id': ref('view_hospital_patient_readonly_tree')}),
                           (0,0,{'view_mode':'form', 'view_id': ref('view_hospital_patient_readonly_form')})]"
         />
+        <field name="search_view_id" ref="view_hospital_patient_readonly_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Create a new patient
             </p>
         </field>
     </record>
+
 </odoo>

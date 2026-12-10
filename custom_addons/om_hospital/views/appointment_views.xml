@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
+
     <record id="view_hospital_appointment_tree" model="ir.ui.view">
         <field name="name">hospital.appointment.tree</field>
         <field name="model">hospital.appointment</field>
@@ -15,6 +16,40 @@
             </tree>
         </field>
     </record>
+
+    <record id="view_hospital_appointment_search" model="ir.ui.view">
+        <field name="name">hospital.appointment.search</field>
+        <field name="model">hospital.appointment</field>
+        <field name="arch" type="xml">
+            <search string="Appointments">
+                <field
+                        name="appointment_reference"
+                        filter_domain="['|', ('appointment_reference', 'ilike', self), ('patient_id.name', 'ilike', self)]"
+                        string="Joined Filter"
+                />
+                <field name="state"/>
+                <field name="note"/>
+
+                <filter name="draft_appointments" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="rejected_appointments" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <filter name="confirmed_appointments" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="ongoing_appointments" string="Ongoing" domain="[('state', '=', 'ongoing')]"/>
+                <filter name="done_appointments" string="Done" domain="[('state', '=', 'done')]"/>
+                <filter name="cancelled_appointments" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
+
+                <group expand="True" string="Group By">
+                    <filter name="group_by_patient" string="Patient" context="{'group_by': 'patient_id'}"/>
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+
+                <searchpanel>
+                    <field name="state" string="Status" enable_counters="True"/>
+                    <field name="patient_id" string="Patient" enable_counters="True"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
     <record id="view_hospital_appointment_form" model="ir.ui.view">
         <field name="name">hospital.appointment.form</field>
         <field name="model">hospital.appointment</field>
@@ -22,10 +57,14 @@
             <form string="Appointment">
                 <header>
                     <button name="action_reject" type="object" string="Reject" invisible="state != 'draft'"/>
-                    <button name="action_confirm" type="object" string="Confirm" invisible="state != 'draft'" class="oe_highlight"/>
-                    <button name="action_ongoing" type="object" string="Ongoing" invisible="state != 'confirmed'" class="oe_highlight"/>
-                    <button name="action_done" type="object" string="Done" invisible="state != 'ongoing'" class="oe_highlight"/>
-                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ['draft', 'confirmed', 'ongoing']"/>
+                    <button name="action_confirm" type="object" string="Confirm" invisible="state != 'draft'"
+                            class="oe_highlight"/>
+                    <button name="action_ongoing" type="object" string="Ongoing" invisible="state != 'confirmed'"
+                            class="oe_highlight"/>
+                    <button name="action_done" type="object" string="Done" invisible="state != 'ongoing'"
+                            class="oe_highlight"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ['draft', 'confirmed', 'ongoing']"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,ongoing,done"/>
                 </header>
                 <sheet>
@@ -38,7 +77,8 @@
                             <field name="appointment_date"/>
                         </group>
                         <group>
-                            <field name="create_uid" groups="om_hospital.group_hospital_senior_doctor,om_hospital.group_hospital_admin"/>
+                            <field name="create_uid"
+                                   groups="om_hospital.group_hospital_senior_doctor,om_hospital.group_hospital_admin"/>
                         </group>
                     </group>
                     <notebook>
@@ -57,6 +97,7 @@
             </form>
         </field>
     </record>
+
     <record id="action_hospital_appointment" model="ir.actions.act_window">
         <field name="name">Appointments</field>
         <field name="res_model">hospital.appointment</field>
@@ -65,10 +106,13 @@
                           (0,0,{'view_mode':'tree', 'view_id': ref('view_hospital_appointment_tree')}),
                           (0,0,{'view_mode':'form', 'view_id': ref('view_hospital_appointment_form')})]"
         />
+        <field name="search_view_id" ref="view_hospital_appointment_search"/>
+        <field name="context">{'search_default_draft_appointments': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Create a new appointment
             </p>
         </field>
     </record>
+
 </odoo>
