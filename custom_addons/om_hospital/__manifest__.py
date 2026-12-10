@@ -11,6 +11,7 @@
         "security/security.xml",
         "security/ir.model.access.csv",
         "data/sequence.xml",
+        "views/account_move_view.xml",
         "views/patient_tag_views.xml",
         "views/appointment_views.xml",
         "views/patient_readonly_views.xml",
