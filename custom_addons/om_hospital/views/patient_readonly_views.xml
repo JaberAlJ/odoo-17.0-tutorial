@@ -10,6 +10,8 @@
                 <field name="date_of_birth" optional="show"/>
                 <field name="age" optional="hide"/>
                 <field name="gender" optional="hide"/>
+                <field name="pregnancy_notes" optional="hide"/>
+                <field name="emergency_contact" optional="show"/>
                 <field name="tag_ids" widget="many2many_tags" optional="show"/>
                 <field name="appointment_ids" optional="show"/>
             </tree>
@@ -27,8 +29,10 @@
                             <field name="date_of_birth"/>
                             <field name="age"/>
                             <field name="gender"/>
+                            <field name="pregnancy_notes" invisible="gender != 'female'"/>
                         </group>
                         <group>
+                            <field name="emergency_contact" invisible="not has_emergency_contact"/>
                             <field name="tag_ids" widget="many2many_tags"/>
                         </group>
                     </group>
