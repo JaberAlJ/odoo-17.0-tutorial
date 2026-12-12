@@ -8,7 +8,9 @@
     'author': 'Jaber Al Jabri',
     'license': 'LGPL-3',
     'depends': [],
-    'data': [],
+    'data': [
+        'security/ir.model.access.csv',
+    ],
     'demo': [],
     'css': [],
     'installable': True,
