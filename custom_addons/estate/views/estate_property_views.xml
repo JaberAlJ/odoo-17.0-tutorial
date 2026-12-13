@@ -7,4 +7,24 @@
         <field name="view_mode">tree,form</field>
     </record>
 
+    <record id="estate_property_view_tree" model="ir.ui.view">
+        <field name="name">estate.property.tree</field>
+        <field name="model">estate.property</field>
+        <field name="arch" type="xml">
+            <tree string="Properties">
+                <field name="name"/>
+                <field name="postcode"/>
+                <field name="bedrooms"/>
+                <field name="living_area" string="Living Area (sqm)"/>
+                <field name="expected_price"/>
+                <field name="selling_price"/>
+                <field name="date_availability" string="Available From"/>
+                <field name="garage" optional="hide"/>
+                <field name="garden" optional="hide"/>
+                <field name="garden_area" optional="hide"/>
+                <field name="garden_orientation" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
 </odoo>
