@@ -27,6 +27,7 @@
                 <field name="date_availability" string="Available From"/>
                 <field name="buyer_id" optional="hide"/>
                 <field name="salesperson_id" string="Sales Person" optional="hide"/>
+                <field name="property_offer_ids" string="Offers" optional="show"/>
             </tree>
         </field>
     </record>
@@ -113,6 +114,9 @@
                                 <label for="garden_orientation" string="Garden Orientation"/>
                                 <field name="garden_orientation" class="oe_inline"/>
                             </div>
+                        </page>
+                        <page name="offers_page" string="Offers">
+                            <field name="property_offer_ids" />
                         </page>
                         <page name="other_info_page" string="Other Info">
                             <div class="o_row">

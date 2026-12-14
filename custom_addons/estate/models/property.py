@@ -61,4 +61,9 @@ class Property(models.Model):
         string="Property Tags",
         required=True,
     )
+    property_offer_ids = fields.One2many(
+        'estate.property.offer',
+        'property_id',
+        string="Property Offers",
+    )
     active = fields.Boolean(default=True)
