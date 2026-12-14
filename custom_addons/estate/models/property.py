@@ -56,4 +56,9 @@ class Property(models.Model):
         default=lambda self: self.env.user,
         required=True,
     )
+    property_tag_ids = fields.Many2many(
+        'estate.property.tag',
+        string="Property Tags",
+        required=True,
+    )
     active = fields.Boolean(default=True)
