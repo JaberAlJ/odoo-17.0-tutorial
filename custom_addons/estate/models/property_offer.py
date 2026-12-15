@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import UserError
 from odoo.tools import date_utils
 
 
@@ -52,3 +53,40 @@ class PropertyOffer(models.Model):
                 create_date = fields.Date.today()
 
             record.validity = date_utils.relativedelta(dt1=record.date_deadline, dt2=create_date).days
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        offers = super().create(vals_list)
+
+        for offer in offers:
+            offer.property_id.state = 'offer received'
+
+        return offers
+
+    def action_set_accepted(self):
+        for record in self:
+            accepted_offer = self.search([
+                ('property_id', '=', record.property_id.id),
+                ('status', '=', 'accepted'),
+                ('id', '!=', record.id),
+            ], limit=1)
+
+            if accepted_offer:
+                raise UserError(
+                    "An offer has already been accepted for this property!"
+                )
+
+            record.status = 'accepted'
+            record.property_id.write({
+                'state': 'offer accepted',
+                'buyer_id': record.buyer_id.id,
+                'selling_price': record.price,
+            })
+
+        return True
+
+    def action_set_refused(self):
+        for record in self:
+            record.status = 'refused'
+
+        return True

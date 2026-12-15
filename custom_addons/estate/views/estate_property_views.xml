@@ -65,11 +65,18 @@
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
             <form string="Property">
+                <header>
+                    <button name="action_set_sold" string="Sold" type="object"/>
+                    <button name="action_set_cancelled" string="Cancelled" type="object"/>
+                </header>
                 <sheet>
                     <h1>
                         <field name="name"/>
                     </h1>
                     <field name="property_tag_ids" widget="many2many_tags"/>
+                    <group>
+                        <field name="state" readonly="True"/>
+                    </group>
                     <group>
                         <group>
                             <field name="property_type_id"/>
@@ -122,7 +129,7 @@
                             </div>
                         </page>
                         <page name="offers_page" string="Offers">
-                            <field name="property_offer_ids" />
+                            <field name="property_offer_ids"/>
                         </page>
                         <page name="other_info_page" string="Other Info">
                             <div class="o_row">
@@ -132,10 +139,6 @@
                             <div class="o_row">
                                 <label for="salesperson_id" string="Property Sales Person"/>
                                 <field name="salesperson_id" class="oe_inline"/>
-                            </div>
-                            <div class="o_row">
-                                <label for="state" string="Property State"/>
-                                <field name="state" class="oe_inline"/>
                             </div>
                             <div class="o_row">
                                 <label for="active" string="Record Active"/>
