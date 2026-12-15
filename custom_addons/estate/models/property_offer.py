@@ -43,6 +43,7 @@ class PropertyOffer(models.Model):
             else:
                 record.date_deadline = date_utils.add(fields.Date.today(), days=record.validity)
 
+    @api.onchange('date_deadline')
     def _inverse_date_deadline(self):
         for record in self:
             if record.create_date:
@@ -50,6 +51,4 @@ class PropertyOffer(models.Model):
             else:
                 create_date = fields.Date.today()
 
-            print(create_date)
             record.validity = date_utils.relativedelta(dt1=record.date_deadline, dt2=create_date).days
-            print(record.validity)
