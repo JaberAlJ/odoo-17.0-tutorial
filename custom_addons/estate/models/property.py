@@ -68,8 +68,8 @@ class Property(models.Model):
         string="Property Offers",
     )
     active = fields.Boolean(default=True)
-    total_area = fields.Float(string="Total Area", compute="_compute_total_area", readonly=True)
-    best_price = fields.Float(string="Best Offer Price", compute="_compute_best_price", readonly=True)
+    total_area = fields.Float(string="Total Area", compute="_compute_total_area", readonly=True, store=True)
+    best_price = fields.Float(string="Best Offer Price", compute="_compute_best_price", readonly=True, store=True)
 
     @api.depends('living_area', 'garden_area')
     def _compute_total_area(self):
