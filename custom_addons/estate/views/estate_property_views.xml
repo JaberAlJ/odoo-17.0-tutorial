@@ -17,7 +17,8 @@
                 <field name="property_tag_ids" widget="many2many_tags"/>
                 <field name="postcode"/>
                 <field name="bedrooms"/>
-                <field name="living_area" string="Living Area (sqm)"/>
+                <field name="total_area" string="Total Living Area (sqm)"/>
+                <field name="living_area" string="Living Area (sqm)" optional="hide"/>
                 <field name="garage" optional="hide"/>
                 <field name="garden" optional="hide"/>
                 <field name="garden_area" optional="hide"/>
@@ -77,6 +78,7 @@
                         </group>
                         <group>
                             <field name="expected_price"/>
+                            <field name="best_price"/>
                             <field name="selling_price"/>
                         </group>
                     </group>
@@ -113,6 +115,10 @@
                             <div class="o_row">
                                 <label for="garden_orientation" string="Garden Orientation"/>
                                 <field name="garden_orientation" class="oe_inline"/>
+                            </div>
+                            <div class="o_row">
+                                <label for="total_area" string="Total Living Area (sqm)"/>
+                                <field name="total_area" class="oe_inline"/>
                             </div>
                         </page>
                         <page name="offers_page" string="Offers">

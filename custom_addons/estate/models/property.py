@@ -1,5 +1,5 @@
 from dateutil.relativedelta import relativedelta
-from odoo import models, fields
+from odoo import models, fields, api
 
 
 class Property(models.Model):
@@ -35,7 +35,8 @@ class Property(models.Model):
     )
     state = fields.Selection(
         string="State",
-        selection=[('new', 'New'), ('offer received', 'Offer Received'), ('offer accepted', 'Offer Accepted'), ('sold', 'Sold'), ('cancelled', 'Cancelled')],
+        selection=[('new', 'New'), ('offer received', 'Offer Received'), ('offer accepted', 'Offer Accepted'),
+                   ('sold', 'Sold'), ('cancelled', 'Cancelled')],
         required=True,
         copy=False,
         default='new',
@@ -67,3 +68,15 @@ class Property(models.Model):
         string="Property Offers",
     )
     active = fields.Boolean(default=True)
+    total_area = fields.Float(string="Total Area", compute="_compute_total_area", readonly=True)
+    best_price = fields.Float(string="Best Offer Price", compute="_compute_best_price", readonly=True)
+
+    @api.depends('living_area', 'garden_area')
+    def _compute_total_area(self):
+        for record in self:
+            record.total_area = record.living_area + record.garden_area
+
+    @api.depends('property_offer_ids.price')
+    def _compute_best_price(self):
+        for record in self:
+            record.best_price = max(record.property_offer_ids.mapped('price'), default=0.0)
