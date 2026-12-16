@@ -1,6 +1,7 @@
 from dateutil.relativedelta import relativedelta
 from odoo import models, fields, api
-from odoo.exceptions import UserError
+from odoo.exceptions import ValidationError
+from odoo.tools.float_utils import float_compare, float_is_zero
 
 
 class Property(models.Model):
@@ -97,7 +98,7 @@ class Property(models.Model):
     def action_set_sold(self):
         for record in self:
             if record.state == 'cancelled':
-                raise UserError('You cannot sell a cancelled property.')
+                raise ValidationError('You cannot sell a cancelled property.')
             record.state = 'sold'
 
         return True
@@ -105,7 +106,31 @@ class Property(models.Model):
     def action_set_cancelled(self):
         for record in self:
             if record.state == 'sold':
-                raise UserError('You cannot cancel a sold property.')
+                raise ValidationError('You cannot cancel a sold property.')
             record.state = 'cancelled'
 
         return True
+
+    @api.constrains('selling_price', 'expected_price')
+    def _check_prices(self):
+        for record in self:
+            if float_is_zero(record.selling_price, precision_digits=2):
+                continue
+
+            if float_compare(
+                    record.selling_price,
+                    record.expected_price * 0.9,
+                    precision_digits=2,
+            ) < 0:
+                raise ValidationError(
+                    "The selling price must be at less 90% of the expected price! You must reduce the expected price if you want to accept this offer"
+                )
+
+            if float_compare(
+                    record.expected_price,
+                    record.selling_price / 0.9,
+                    precision_digits=2,
+            ) < 0:
+                raise ValidationError(
+                    "The expected price must be at most 10% more than the selling price! You must reduce the expected price if you want to sold the accept this offer"
+                )

@@ -1,5 +1,5 @@
 from odoo import models, fields, api
-from odoo.exceptions import UserError
+from odoo.exceptions import ValidationError
 from odoo.tools import date_utils
 
 
@@ -75,7 +75,7 @@ class PropertyOffer(models.Model):
             ], limit=1)
 
             if accepted_offer:
-                raise UserError(
+                raise ValidationError(
                     "An offer has already been accepted for this property!"
                 )
 
