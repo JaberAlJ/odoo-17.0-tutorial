@@ -33,9 +33,9 @@
         <field name="arch" type="xml">
             <form string="Property Tag">
                 <sheet>
-                    <group>
+                    <h1>
                         <field name="name"/>
-                    </group>
+                    </h1>
                 </sheet>
             </form>
         </field>
