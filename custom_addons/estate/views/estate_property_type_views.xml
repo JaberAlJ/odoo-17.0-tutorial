@@ -11,7 +11,7 @@
         <field name="name">estate.property.type.tree</field>
         <field name="model">estate.property.type</field>
         <field name="arch" type="xml">
-            <tree string="Property Types">
+            <tree string="Property Types" default_order="name">
                 <field name="name"/>
             </tree>
         </field>

@@ -11,7 +11,7 @@
         <field name="name">estate.property.tree</field>
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
-            <tree string="Properties">
+            <tree string="Properties" default_order="id desc">
                 <field name="name"/>
                 <field name="property_type_id"/>
                 <field name="property_tag_ids" widget="many2many_tags"/>
