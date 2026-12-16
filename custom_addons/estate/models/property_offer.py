@@ -6,6 +6,9 @@ from odoo.tools import date_utils
 class PropertyOffer(models.Model):
     _name = 'estate.property.offer'
     _description = 'Real Estate Property Offer Model'
+    _sql_constraints = [
+        ('check_price', 'CHECK (price > 0)', 'An offer price must be strictly positive'),
+    ]
 
     price = fields.Float(
         string="Price",

@@ -6,6 +6,10 @@ from odoo.exceptions import UserError
 class Property(models.Model):
     _name = 'estate.property'
     _description = 'Real Estate Property Model'
+    _sql_constraints = [
+        ('check_expected_price', 'CHECK (expected_price > 0)', 'A property expected price must be strictly positive'),
+        ('check_selling_price', 'CHECK (selling_price > 0)', 'A property selling price must be positive'),
+    ]
 
     name = fields.Char(string="Property Name", required=True)
     description = fields.Text(string="Description")
