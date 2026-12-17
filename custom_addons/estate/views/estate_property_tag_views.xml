@@ -37,6 +37,13 @@
                     <h1>
                         <field name="name"/>
                     </h1>
+                    <notebook>
+                        <page name="decoration_page" string="Decoration">
+                            <group>
+                                <field name="color" widget="color_picker"/>
+                            </group>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

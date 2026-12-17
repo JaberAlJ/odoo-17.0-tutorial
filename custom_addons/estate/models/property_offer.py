@@ -40,6 +40,8 @@ class PropertyOffer(models.Model):
         store=True,
     )
 
+    BLOCKED_PROPERTY_STATES = ('offer accepted', 'sold', 'cancelled')
+
     @api.depends('create_date', 'validity')
     def _compute_date_deadline(self):
         for record in self:
@@ -63,12 +65,22 @@ class PropertyOffer(models.Model):
         offers = super().create(vals_list)
 
         for offer in offers:
-            offer.property_id.state = 'offer received'
+            if offer.property_id.state == 'new':
+                offer.property_id.state = 'offer received'
 
         return offers
 
+    def _check_property_state(self, record):
+        if record.property_id.state in self.BLOCKED_PROPERTY_STATES:
+            raise ValidationError(
+                "You cannot accept or reject an offer when the property is "
+                "'Offer Accepted', 'Sold', or 'Cancelled'."
+            )
+
     def action_set_accepted(self):
         for record in self:
+            self._check_property_state(record)
+
             accepted_offer = self.search([
                 ('property_id', '=', record.property_id.id),
                 ('status', '=', 'accepted'),
@@ -86,11 +98,11 @@ class PropertyOffer(models.Model):
                 'buyer_id': record.buyer_id.id,
                 'selling_price': record.price,
             })
-
         return True
 
     def action_set_refused(self):
         for record in self:
-            record.status = 'refused'
+            self._check_property_state(record)
 
+            record.status = 'refused'
         return True

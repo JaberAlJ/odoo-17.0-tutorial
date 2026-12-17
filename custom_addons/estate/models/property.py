@@ -127,11 +127,14 @@ class Property(models.Model):
                     "The selling price must be at less 90% of the expected price! You must reduce the expected price if you want to accept this offer"
                 )
 
-            if float_compare(
-                    record.expected_price,
-                    record.selling_price / 0.9,
-                    precision_digits=2,
-            ) < 0:
-                raise ValidationError(
-                    "The expected price must be at most 10% more than the selling price! You must reduce the expected price if you want to sold the accept this offer"
-                )
+    def write(self, vals):
+        if "expected_price" in vals:
+            for record in self:
+                if not float_is_zero(record.selling_price, precision_digits=2):
+                    if float_compare(
+                            vals["expected_price"], record.expected_price, precision_digits=2
+                    ) != 0:
+                        raise ValidationError(
+                            "You cannot change the expected price once a selling price is set."
+                        )
+        return super().write(vals)

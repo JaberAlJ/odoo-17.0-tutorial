@@ -16,3 +16,8 @@ class PropertyTag(models.Model):
         required=True,
     )
     sequence = fields.Integer(string="Sequence", default=1, help="Used to determine the order of the property tags")
+    color = fields.Integer(
+        string="Color",
+        default=lambda self: self._default_color,
+        help="Used to determine the color of the property tags"
+    )
