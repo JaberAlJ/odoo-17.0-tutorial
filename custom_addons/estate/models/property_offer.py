@@ -39,6 +39,12 @@ class PropertyOffer(models.Model):
         inverse='_inverse_date_deadline',
         store=True,
     )
+    property_type_id = fields.Many2one(
+        comodel_name='estate.property.type',
+        string="Property Type",
+        compute='_compute_property_type_id',
+        store=True,
+    )
 
     BLOCKED_PROPERTY_STATES = ('offer accepted', 'sold', 'cancelled')
 
@@ -106,3 +112,8 @@ class PropertyOffer(models.Model):
 
             record.status = 'refused'
         return True
+
+    @api.depends('property_id')
+    def _compute_property_type_id(self):
+        for record in self:
+            record.property_type_id = record.property_id.property_type_id.id

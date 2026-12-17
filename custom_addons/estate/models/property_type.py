@@ -1,4 +1,4 @@
-from odoo import models, fields
+from odoo import models, fields, api
 
 
 class PropertyType(models.Model):
@@ -11,3 +11,14 @@ class PropertyType(models.Model):
 
     name = fields.Char(string="Property Type Name", required=True)
     property_ids = fields.One2many('estate.property', 'property_type_id', string="Property")
+    offer_ids = fields.One2many(
+        'estate.property.offer',
+        'property_type_id',
+        string="Properties Offer",
+    )
+    offer_count = fields.Integer(string="Number of Offers", compute="_compute_offer_count", store=True)
+
+    @api.depends('offer_ids')
+    def _compute_offer_count(self):
+        for property_type in self:
+            property_type.offer_count = len(property_type.offer_ids)

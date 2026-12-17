@@ -36,6 +36,10 @@
                     <h1>
                         <field name="name"/>
                     </h1>
+                    <group>
+                        <field name="offer_count"/>
+                        <button name="%(estate_property_offer_action)d" string="Offers" type="action"/>
+                    </group>
                     <notebook>
                         <page name="properties_page" string="Properties">
                             <field name="property_ids">
