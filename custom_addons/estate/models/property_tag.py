@@ -1,4 +1,5 @@
 from odoo import models, fields
+from random import randint
 
 
 class PropertyTag(models.Model):
@@ -9,6 +10,10 @@ class PropertyTag(models.Model):
         ('name_unique', 'UNIQUE(name)', 'A property tag name must be unique'),
     ]
 
+    @staticmethod
+    def _default_color():
+        return randint(1, 11)
+
     name = fields.Char(string="Property Tag Name", required=True)
     property_ids = fields.Many2many(
         'estate.property',
@@ -18,6 +23,6 @@ class PropertyTag(models.Model):
     sequence = fields.Integer(string="Sequence", default=1, help="Used to determine the order of the property tags")
     color = fields.Integer(
         string="Color",
-        default=lambda self: self._default_color,
+        default=lambda self: self._default_color(),
         help="Used to determine the color of the property tags"
     )
