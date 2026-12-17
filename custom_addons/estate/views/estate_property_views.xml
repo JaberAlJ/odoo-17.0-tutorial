@@ -11,7 +11,16 @@
         <field name="name">estate.property.tree</field>
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
-            <tree string="Properties" default_order="id desc">
+            <tree string="Properties"
+                  default_order="id desc"
+                  decoration-info="state=='offer received'"
+                  decoration-success="state=='offer accepted'"
+                  decoration-bf="state=='offer accepted'"
+                  decoration-muted="state=='sold'"
+                  decoration-it="state=='sold'"
+                  decoration-danger="state=='cancelled'"
+            >
+                <field name="state" column_invisible="True"/>
                 <field name="name"/>
                 <field name="property_type_id"/>
                 <field name="property_tag_ids" widget="many2many_tags"
@@ -67,8 +76,10 @@
         <field name="arch" type="xml">
             <form string="Property">
                 <header>
-                    <button name="action_set_sold" string="Sold" type="object" invisible="not state == 'offer accepted'"/>
-                    <button name="action_set_cancelled" string="Cancelled" type="object" invisible="not state in ('new', 'offer received')"/>
+                    <button name="action_set_sold" string="Sold" type="object"
+                            invisible="not state == 'offer accepted'"/>
+                    <button name="action_set_cancelled" string="Cancelled" type="object"
+                            invisible="not state in ('new', 'offer received')"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -128,7 +139,8 @@
                             </div>
                         </page>
                         <page name="offers_page" string="Offers">
-                            <field name="property_offer_ids" readonly="state in ('offer accepted', 'sold', 'cancelled')"/>
+                            <field name="property_offer_ids"
+                                   readonly="state in ('offer accepted', 'sold', 'cancelled')"/>
                         </page>
                         <page name="other_info_page" string="Other Info">
                             <div class="o_row">

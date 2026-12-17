@@ -5,7 +5,12 @@
         <field name="name">estate.property.offer.tree</field>
         <field name="model">estate.property.offer</field>
         <field name="arch" type="xml">
-            <tree string="Property Offers" default_order="price desc">
+            <tree string="Property Offers"
+                  default_order="price desc"
+                  editable="bottom"
+                  decoration-danger="status=='refused'"
+                  decoration-success="status=='accepted'"
+            >
                 <field name="price"/>
                 <field name="buyer_id"/>
                 <field name="validity" string="Validity (days)"/>
@@ -14,7 +19,7 @@
                         invisible="status in ('accepted', 'refused') or property_id.state in ('offer accepted', 'sold', 'cancelled')"/>
                 <button name="action_set_refused" string="Rejected" type="object" icon="fa-times"
                         invisible="status in ('accepted', 'refused') or property_id.state in ('offer accepted', 'sold', 'cancelled')"/>
-                <field name="status"/>
+                <field name="status" column_invisible="True"/>
                 <field name="property_id" column_invisible="True"/>
             </tree>
         </field>
