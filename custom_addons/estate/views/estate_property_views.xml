@@ -5,6 +5,7 @@
         <field name="name">Estate Properties</field>
         <field name="res_model">estate.property</field>
         <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_available_property': True}</field>
     </record>
 
     <record id="estate_property_view_tree" model="ir.ui.view">
@@ -52,10 +53,14 @@
                 <field name="description"/>
                 <field name="postcode"/>
                 <field name="facades"/>
+                <field name="living_area"
+                        filter_domain="[('living_area', '>=', self)]"/>
 
                 <filter name="available_property"
                         string="Available"
-                        domain="['|', ('state', '=', 'new'), ('state', '=', 'offer received')]"/>
+                        domain="[('state', 'in', ('new', 'offer received'))]"
+                        help="Show the available properties ONLY"
+                />
 
                 <group expand="True" string="Group By">
                     <filter name="property_type_id" string="Type"
