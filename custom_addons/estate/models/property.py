@@ -138,3 +138,11 @@ class Property(models.Model):
                             "You cannot change the expected price once a selling price is set."
                         )
         return super().write(vals)
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_if_not_new_or_cancelled(self):
+        for record in self:
+            if record.state not in ('new', 'cancelled'):
+                raise ValidationError(
+                    "You can only delete properties that are New or Canceled."
+                )

@@ -1,6 +1,7 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 from odoo.tools import date_utils
+from odoo.tools.float_utils import float_compare
 
 
 class PropertyOffer(models.Model):
@@ -68,6 +69,32 @@ class PropertyOffer(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        highest_prices = {}
+        for vals in vals_list:
+            property_id = vals.get('property_id')
+            if not property_id or 'price' not in vals:
+                continue
+
+            if property_id not in highest_prices:
+                property = self.env['estate.property'].browse(property_id)
+                highest_prices[property_id] = max(
+                    property.property_offer_ids.mapped('price'),
+                    default=None,
+                )
+
+            highest_price = highest_prices[property_id]
+            if highest_price is not None and float_compare(
+                    vals['price'], highest_price, precision_digits=2
+            ) < 0:
+                raise ValidationError(
+                    "An offer cannot be lower than an existing offer."
+                )
+
+            if highest_price is None or float_compare(
+                    vals['price'], highest_price, precision_digits=2
+            ) > 0:
+                highest_prices[property_id] = vals['price']
+
         offers = super().create(vals_list)
 
         for offer in offers:
