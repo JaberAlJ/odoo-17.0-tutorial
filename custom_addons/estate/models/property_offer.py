@@ -42,7 +42,7 @@ class PropertyOffer(models.Model):
     property_type_id = fields.Many2one(
         comodel_name='estate.property.type',
         string="Property Type",
-        compute='_compute_property_type_id',
+        related='property_id.property_type_id',
         store=True,
     )
 
@@ -113,6 +113,7 @@ class PropertyOffer(models.Model):
             record.status = 'refused'
         return True
 
+    # This computed method was replaced with the filed attribute 'related'
     @api.depends('property_id')
     def _compute_property_type_id(self):
         for record in self:

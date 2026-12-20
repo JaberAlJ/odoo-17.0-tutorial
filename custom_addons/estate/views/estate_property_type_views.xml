@@ -33,12 +33,22 @@
         <field name="arch" type="xml">
             <form string="Property Type">
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button"
+                                name="%(estate_property_offer_action)d"
+                                string="Offers"
+                                type="action"
+                                icon="fa-sitemap"/>
+                    </div>
                     <h1>
                         <field name="name"/>
                     </h1>
                     <group>
                         <field name="offer_count"/>
-                        <button name="%(estate_property_offer_action)d" string="Offers" type="action"/>
+                        <button name="%(estate_property_offer_action)d"
+                                string="Offers"
+                                type="action"
+                                icon="fa-sitemap"/>
                     </group>
                     <notebook>
                         <page name="properties_page" string="Properties">
