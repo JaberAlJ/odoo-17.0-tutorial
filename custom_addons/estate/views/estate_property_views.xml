@@ -49,10 +49,19 @@
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
             <kanban>
+                <field name="state"/>
                 <templates>
                     <t t-name="kanban-box">
                         <div class="oe_kanban_global_click">
                             <field name="name"/>
+                            <field name="expected_price"/>
+                            <t t-if="record.state.raw_value == 'offer received'">
+                                <field name="best_price"/>
+                            </t>
+                            <t t-if="record.state.raw_value == 'offer accepted'">
+                                <field name="selling_price"/>
+                            </t>
+                            <field name="property_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
                         </div>
                     </t>
                 </templates>
