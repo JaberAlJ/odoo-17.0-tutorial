@@ -7,15 +7,17 @@
     'description': "",
     'author': 'Jaber Al Jabri',
     'license': 'LGPL-3',
-    'depends': [],
+    'depends': ['base'],
     'data': [
+        # Security
         'security/ir.model.access.csv',
+        # Views
         'views/estate_property_offer_views.xml',
         'views/estate_property_tag_views.xml',
         'views/estate_property_type_views.xml',
         'views/estate_property_views.xml',
         'views/estate_res_users_views.xml',
-        'views/estate_menus.xml',
+        'views/estate_menus.xml',   # Depends on actions in views.
     ],
     'demo': [],
     'css': [],
