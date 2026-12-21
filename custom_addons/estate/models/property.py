@@ -1,6 +1,7 @@
 from dateutil.relativedelta import relativedelta
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
+from odoo.tools import date_utils
 from odoo.tools.float_utils import float_compare, float_is_zero
 
 
@@ -19,6 +20,7 @@ class Property(models.Model):
     date_availability = fields.Date(
         string="Date Availability",
         default=lambda self: fields.Date.today() + relativedelta(months=3),
+        # default=lambda self: date_utils.add(fields.Date.today(), months=3),
         copy=False,
     )
     expected_price = fields.Float(string="Expected Price", required=True)
@@ -52,6 +54,7 @@ class Property(models.Model):
         'estate.property.type',
         string="Property Type",
         required=True,
+        ondelete='restrict',
     )
     buyer_id = fields.Many2one(
         'res.partner',
