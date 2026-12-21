@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="real_estate.view_offers_action" model="ir.actions.act_window">
+        <field name="name">Offers</field>
+        <field name="res_model">real.estate.offer</field>
+        <field name="domain">[("property_id", "=", active_id)]</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new offer.
+            </p>
+        </field>
+    </record>
+
+    <record id="real_estate.offer_tree" model="ir.ui.view">
+        <field name="name">Offer Tree</field>
+        <field name="model">real.estate.offer</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="amount"/>
+                <field name="buyer_id"/>
+                <field name="phone"/>
+                <field name="date"/>
+                <field name="validity"/>
+                <field name="expiry_date"/>
+                <field name="state"/>
+                <button string="Accept" type="object" name="action_accept" class="btn-success"/>
+                <button string="Refuse" type="object" name="action_refuse" class="btn-danger"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="real_estate.offer_form" model="ir.ui.view">
+        <field name="name">Offer Form</field>
+        <field name="model">real.estate.offer</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="amount"/>
+                            <field name="buyer_id"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="validity"/>
+                            <field name="expiry_date"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <menuitem
+        id="real_estate.root_menu"
+        name="Real Estate"
+        sequence="11"
+        web_icon="real_estate,static/description/icon.png"
+    >
+        <menuitem
+            id="real_estate.properties_menu"
+            name="Properties"
+            sequence="11"
+            action="real_estate.view_properties_action"
+        />
+        <menuitem id="real_estate.configuration_menu" name="Configuration" sequence="20">
+            <menuitem
+                id="real_estate.property_types_menu"
+                name="Property Types"
+                action="real_estate.view_property_types_action"
+            />
+            <menuitem
+                id="real_estate.tags_menu"
+                name="Tags"
+                action="real_estate.view_tags_action"
+            />
+        </menuitem>
+    </menuitem>
+
+</odoo>
