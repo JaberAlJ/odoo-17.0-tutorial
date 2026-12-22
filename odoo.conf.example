@@ -1,0 +1,168 @@
+[options]
+
+; ============================================================
+; 1. GENERAL CONFIGURATION
+; ============================================================
+
+admin_passwd = change_this_master_password
+
+addons_path = ./odoo/addons,./custom_addons
+
+data_dir = ./.odoo-data
+
+http_port = 8069
+http_interface = 127.0.0.1
+http_enable = True
+
+proxy_mode = False
+
+db_name = rd-demo
+dbfilter = ^rd-demo$
+
+; ============================================================
+; 2. DATABASE CONFIGURATION
+; ============================================================
+
+db_host = localhost
+db_port = 5432
+db_user = odoo
+db_password = change_this_database_password
+
+db_maxconn = 64
+db_sslmode = prefer
+db_template = template0
+
+; PostgreSQL replication
+; Configure only when using database replication.
+; db_replica_host = localhost
+; db_replica_port = 5432
+
+; ============================================================
+; 3. DEVELOPMENT CONFIGURATION
+; ============================================================
+
+; Available development features include:
+;   - xml: Reload XML files when appropriate.
+;   - qweb: Enable QWeb template debugging.
+;   - reload: Restart the server when Python files change.
+;   - werkzeug: Enable Werkzeug debugging features.
+;   - all: Enable all development features.
+
+dev = xml,qweb
+
+log_level = info
+log_handler = :INFO
+
+logfile = ./logs/odoo.log
+
+log_db = False
+log_db_level = warning
+
+; ============================================================
+; 4. MODULE INSTALLATION AND UPDATES
+; ============================================================
+
+; Install modules during startup
+; init = base,web
+
+; Update modules during startup
+; update = om_hospital,estate
+
+without_demo = False
+
+; Run tests
+test_enable = False
+; test_file = ./tests/test_file.py
+
+; Stop server after initialization
+stop_after_init = False
+
+; ============================================================
+; 5. PERFORMANCE AND WORKERS
+; ============================================================
+
+; Set to 0 for threaded development mode.
+workers = 0
+
+max_cron_threads = 2
+
+; Memory limits in bytes
+limit_memory_soft = 2147483648
+limit_memory_hard = 2684354560
+
+; Execution time limits in seconds
+limit_time_cpu = 60
+limit_time_real = 120
+limit_time_real_cron = -1
+
+; Maximum requests handled by a worker
+limit_request = 8192
+
+; ============================================================
+; 6. EMAIL / SMTP CONFIGURATION
+; ============================================================
+
+smtp_server = smtp.gmail.com
+smtp_port = 587
+
+smtp_user = your@email.com
+smtp_password = your-app-password
+
+smtp_ssl = False
+
+; Optional SSL certificate configuration
+; smtp_ssl_certificate_filename = /path/cert.pem
+; smtp_ssl_private_key_filename = /path/key.pem
+
+email_from = odoo@example.com
+
+; ============================================================
+; 7. SECURITY AND ACCESS
+; ============================================================
+
+list_db = True
+
+; Enable only behind a correctly configured reverse proxy
+; proxy_mode = True
+
+; HTTP service
+http_enable = True
+
+; Gevent / long-polling port
+gevent_port = 8072
+
+; ============================================================
+; 8. OTHER CONFIGURATION
+; ============================================================
+
+pidfile = ./odoo.pid
+
+load = base,web
+
+; GeoIP databases
+; geoip_city_db = ./GeoLite2-City.mmdb
+; geoip_country_db = ./GeoLite2-Country.mmdb
+
+; Module upgrade scripts
+; upgrade_path = ./upgrade
+
+; PostgreSQL binaries directory (Windows)
+; pg_path = C:/Program Files/PostgreSQL/bin
+
+; ============================================================
+; 9. ADDITIONAL DEVELOPMENT OPTIONS
+; ============================================================
+
+; Available dev options:
+; xml,qweb,reload,werkzeug,all
+
+; Example:
+; dev = xml,qweb,reload
+
+; ============================================================
+; 10. OPTIONAL PRODUCTION SECURITY SETTINGS
+; ============================================================
+
+; list_db = False
+; proxy_mode = True
+
