@@ -74,9 +74,9 @@ pip install -r odoo-17.0/requirements.txt
 > OR configure IDE configuration.
 > 
 > Set the following:
->   - the `venv`
->   - the script path `odoo-17.0/odoo-bin`
->   - the script parameters `-c C:\Users\j.aljabri1\Documents\GitHub\odoo-17.0-tutorial\odoo.conf`
+>   - The `venv`
+>   - The script path `odoo-17.0/odoo-bin`
+>   - The script parameters `-c C:\Users\...\odoo-17.0-tutorial\odoo.conf -i base,home_theme`
 
 ## Log in to Odoo
 
