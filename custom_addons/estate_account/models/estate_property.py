@@ -5,9 +5,11 @@ class EstateProperty(models.Model):
     _inherit = 'estate.property'
 
     def action_set_sold(self):
+        self.env['estate.property'].check_access_rights('write')
+        self.check_access_rule('write')
         result = super().action_set_sold()
         for property in self:
-            self.env['account.move'].create({
+            self.env['account.move'].sudo().create({
                 'partner_id': property.buyer_id.id,
                 'move_type': 'out_invoice',
                 'invoice_line_ids': [

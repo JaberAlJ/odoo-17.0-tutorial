@@ -116,10 +116,11 @@
                     <h1>
                         <field name="name"/>
                     </h1>
-                    <field name="property_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    <field name="property_tag_ids" widget="many2many_tags"
+                           options="{'color_field': 'color', 'no_create': true, 'no_create_edit': true}"/>
                     <group>
                         <group>
-                            <field name="property_type_id" options="{'no_create': true, 'no_open': true}"/>
+                            <field name="property_type_id" options="{'no_create': true, 'no_create_edit': true, 'no_open': true}"/>
                             <field name="postcode"/>
                             <field name="date_availability"/>
                         </group>

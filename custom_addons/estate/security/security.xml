@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="estate.module_category_estate_brokerage" model="ir.module.category">
+        <field name="name">Estate</field>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="estate.group_agent" model="res.groups">
+        <field name="name">Agent</field>
+        <field name="category_id" ref="estate.module_category_estate_brokerage"/>
+    </record>
+
+    <record id="estate.group_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="estate.module_category_estate_brokerage"/>
+        <field name="implied_ids" eval="[Command.link(ref('estate.group_agent'))]"/>
+    </record>
+
+    <record id="estate.property_agent_rule" model="ir.rule">
+        <field name="name">Property: Agents access unassigned or their own properties</field>
+        <field name="model_id" ref="estate.model_estate_property"/>
+        <field name="domain_force">['|', ('salesperson_id', '=', False), ('salesperson_id', '=', user.id)]</field>
+        <field name="groups" eval="[Command.link(ref('estate.group_agent'))]"/>
+    </record>
+
+    <record id="estate.property_manager_rule" model="ir.rule">
+        <field name="name">Property: Managers access all properties</field>
+        <field name="model_id" ref="estate.model_estate_property"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[Command.link(ref('estate.group_manager'))]"/>
+    </record>
+
+    <record id="estate.property_company_rule" model="ir.rule">
+        <field name="name">Property: allowed companies</field>
+        <field name="model_id" ref="estate.model_estate_property"/>
+        <field name="domain_force">[
+            '|', ('company_id', '=', False),
+            ('company_id', 'in', company_ids)
+            ]
+        </field>
+    </record>
+
+</odoo>

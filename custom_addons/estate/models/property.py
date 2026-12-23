@@ -66,6 +66,12 @@ class Property(models.Model):
         default=lambda self: self.env.user,
         required=True,
     )
+    company_id = fields.Many2one(
+        string="Company",
+        comodel_name='res.company',
+        required=True,
+        default=lambda self: self.env.company.id,
+    )
     property_tag_ids = fields.Many2many(
         'estate.property.tag',
         string="Property Tags",

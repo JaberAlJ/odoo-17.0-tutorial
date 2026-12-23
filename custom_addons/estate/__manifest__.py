@@ -1,7 +1,7 @@
 {
     'name': 'Real Estate',
     'version': '1.0',
-    'category': 'My',
+    'category': 'Real Estate/Brokerage',
     'sequence': 10,
     'summary': 'The Real Estate Advertisement',
     'description': "",
@@ -10,6 +10,7 @@
     'depends': ['base'],
     'data': [
         # Security
+        'security/security.xml',
         'security/ir.model.access.csv',
         # Model data
         'data/estate_property_type_data.xml',
