@@ -11,6 +11,8 @@
     'data': [
         # Security
         'security/ir.model.access.csv',
+        # Model data
+        'data/estate_property_type_data.xml',
         # Views
         'views/estate_property_offer_views.xml',
         'views/estate_property_tag_views.xml',
@@ -19,7 +21,9 @@
         'views/estate_res_users_views.xml',
         'views/estate_menus.xml',   # Depends on actions in views.
     ],
-    'demo': [],
+    'demo': [
+        'demo/estate_property_demo.xml',
+    ],
     'css': [],
     'installable': True,
     'application': True,
