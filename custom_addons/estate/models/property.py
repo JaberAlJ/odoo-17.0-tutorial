@@ -109,6 +109,8 @@ class Property(models.Model):
         for record in self:
             if record.state == 'cancelled':
                 raise ValidationError('You cannot sell a cancelled property.')
+            if not record.property_offer_ids.filtered(lambda offer: offer.status == 'accepted'):
+                raise ValidationError('You cannot sell a property with no accepted offers.')
             record.state = 'sold'
 
         return True

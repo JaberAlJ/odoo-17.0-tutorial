@@ -72,11 +72,17 @@ class PropertyOffer(models.Model):
         highest_prices = {}
         for vals in vals_list:
             property_id = vals.get('property_id')
-            if not property_id or 'price' not in vals:
+            if not property_id:
+                continue
+
+            property = self.env['estate.property'].browse(property_id)
+            if property.state == 'sold':
+                raise ValidationError("You cannot create an offer for a sold property.")
+
+            if 'price' not in vals:
                 continue
 
             if property_id not in highest_prices:
-                property = self.env['estate.property'].browse(property_id)
                 highest_prices[property_id] = max(
                     property.property_offer_ids.mapped('price'),
                     default=None,

@@ -78,6 +78,20 @@ pip install -r odoo-17.0/requirements.txt
 >   - The script path `odoo-17.0/odoo-bin`
 >   - The script parameters `-c C:\Users\...\odoo-17.0-tutorial\odoo.conf -i base,home_theme`
 
+### 3. Running odoo test
+
+> Linux
+> 
+> ```bash
+> ./odoo-17.0/odoo-bin --addons-path="odoo-17.0/addons,odoo-17.0/odoo/addons,custom_addons" -d rd-demo -u estate --test-tags=/estate --stop-after-init --log-level=test
+> ```
+
+> Win
+> 
+> ```bash
+> python odoo-17.0\odoo-bin --addons-path="odoo-17.0\addons,odoo-17.0\odoo\addons,custom_addons" -d rd-demo --db_user=odoo --db_password=odoo -u estate --test-tags=/estate --stop-after-init --log-level=test
+> ```
+
 ## Log in to Odoo
 
 Open http://localhost:8069/ on browser. Use recommend browser like Chrome, Firefox, or any other browser with development tools.
