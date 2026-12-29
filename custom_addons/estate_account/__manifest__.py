@@ -7,7 +7,9 @@
     'author': 'Jaber Al Jabri',
     'license': 'LGPL-3',
     'depends': ['estate', 'account'],
-    'data': [],
+    'data': [
+        'report/estate_reports.xml',
+    ],
     'demo': [],
     'css': [],
     'installable': True,

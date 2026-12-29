@@ -83,4 +83,53 @@
         <value eval="[ref('estate_property_offer_big_villa_lumber_1500001')]"/>
     </function>
 
+    <record id="estate_property_cozy_cottage" model="estate.property">
+        <field name="name">Cozy Cottage</field>
+        <field name="state">new</field>
+        <field name="description">A quiet cottage in the countryside</field>
+        <field name="postcode">54321</field>
+        <field name="expected_price">250000</field>
+        <field name="bedrooms">3</field>
+        <field name="living_area">80</field>
+        <field name="property_type_id" ref="estate_property_type_residential"/>
+        <field name="salesperson_id" ref="base.user_demo"/>
+    </record>
+
+    <record id="estate_property_lakeside_house" model="estate.property">
+        <field name="name">Lakeside House</field>
+        <field name="description">A house with a view of the lake</field>
+        <field name="postcode">67890</field>
+        <field name="expected_price">900000</field>
+        <field name="bedrooms">4</field>
+        <field name="living_area">140</field>
+        <field name="property_type_id" ref="estate_property_type_residential"/>
+        <field name="salesperson_id" ref="base.user_demo"/>
+    </record>
+
+    <record id="estate_property_offer_lakeside_house_850000" model="estate.property.offer">
+        <field name="price">850000</field>
+        <field name="buyer_id" ref="base.res_partner_12"/>
+        <field name="property_id" ref="estate_property_lakeside_house"/>
+        <field name="validity">14</field>
+    </record>
+
+    <record id="estate_property_offer_lakeside_house_910000" model="estate.property.offer">
+        <field name="price">910000</field>
+        <field name="buyer_id" ref="base.res_partner_18"/>
+        <field name="property_id" ref="estate_property_lakeside_house"/>
+        <field name="validity">14</field>
+    </record>
+
+    <function model="estate.property.offer" name="action_set_refused">
+        <value eval="[ref('estate_property_offer_lakeside_house_850000')]"/>
+    </function>
+
+    <function model="estate.property.offer" name="action_set_accepted">
+        <value eval="[ref('estate_property_offer_lakeside_house_910000')]"/>
+    </function>
+
+    <function model="estate.property" name="action_set_sold">
+        <value eval="[ref('estate_property_lakeside_house')]"/>
+    </function>
+
 </odoo>
